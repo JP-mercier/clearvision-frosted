@@ -1,0 +1,208 @@
+/**
+ * @name ClearVision Frosted
+ * @author jpmercier
+ * @version 1.0.0
+ * @description ClearVision v7 with a frosted-glass look: translucent gray accents, readable accent text, boxed voice channels, solid unread pills.
+ * @source https://github.com/JP-mercier/clearvision-frosted
+ * @website https://clearvision.github.io
+ */
+
+/* IMPORT CSS */
+@import url("https://clearvision.github.io/ClearVision-v7/main.css");
+@import url("https://clearvision.github.io/ClearVision-v7/betterdiscord.css");
+
+/* SETTINGS */
+:root {
+  /* Background image */
+  --background-image: url('https://i.imgur.com/r3gSKKA.jpeg');
+  --background-attachment: fixed;
+  --background-filter: blur(3px) brightness(0.9);
+
+  /* Popout and modal backgrounds */
+  --user-popout-image: var(--background-image);
+  --user-popout-filter: blur(5px) brightness(0.75);
+  --user-modal-image: var(--background-image);
+  --user-modal-filter: blur(5px) brightness(0.75);
+
+  /* Home icon */
+  --home-icon: url('https://gibbu.github.io/BetterDiscord-Themes/FrostedGlass/assets/discord.svg');
+
+  /* Window style */
+  --window-padding: 0px;
+  --window-roundness: 0px;
+
+  /* Fonts */
+  --main-font: Whitney, "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Link color */
+  --link-colour: #00b0f4;
+
+  /* General shading */
+  --background-shading-percent: 90%;
+
+  /* Accent colors: subtle translucent gray (the frosted look on buttons,
+     pills, badges, selected items). Do NOT make these solid: ClearVision uses
+     them as backgrounds in ~80 places. */
+  --main-color: rgba(200, 200, 200, 0.2);
+  --hover-color: rgba(255, 255, 255, 0.1);
+
+  /* Solid colors for the places ClearVision draws the accent as TEXT/ICONS
+     (at 20% opacity that text was nearly invisible). Used in the block below. */
+  --accent-text: #d4d4d8;
+  --accent-text-hover: #ffffff;
+
+  /* Channel list */
+  --channel-unread: #ffffff;     /* unread channels: bright */
+  --channel-unread-hover: #ffffff;
+  --channel-normal: rgba(255, 255, 255, 0.55); /* read channels: dimmer, like stock Discord */
+  --channel-hover: rgba(255, 255, 255, 0.85);
+
+  /* Scrollbars */
+  --scrollbar-auto-thumb: rgba(200, 200, 200, 0.3);
+  --scrollbar-auto-track: rgba(0, 0, 0, 0.2);
+  --scrollbar-thin-thumb: rgba(200, 200, 200, 0.3);
+  --scrollbar-thin-track: rgba(0, 0, 0, 0.2);
+}
+
+/* ClearVision sets these on the .theme-* element itself (not :root), so they
+   must be overridden there; !important makes the custom property win. */
+:is(.theme-light, .theme-dark, .theme-darker, .theme-midnight) {
+  --text-link: #4da6ff !important;            /* message links */
+  --text-brand: var(--accent-text) !important;
+  --status-speaking: #23a55a !important;      /* green ring around a speaking avatar */
+}
+
+/* Accent-as-text rules from ClearVision main.css, re-colored solid.
+   (Selectors copied from ClearVision 2026-11-20; if ClearVision updates its
+   class names, re-check these.) */
+.lookFilled_9OQtot:is(.colorWhite_9OQtot,.colorBrandInverted_9OQtot),
+:is(.theme-light,.theme-dark) .lookLink_9OQtot:is(.colorPrimary_9OQtot,.colorLink_9OQtot),
+.lookLink_9OQtot.colorBrand_9OQtot,
+.header_6zZYhF,
+.operations_h_zE4S a,
+.executedCommand_2i8Bfm .appLauncherOnboardingCommandName_2i8Bfm,
+.cta_g2fiji,
+.playing_seLrDE .playIcon_seLrDE,
+.membersGroup_86es0b,
+.truncated_HigqCD strong,
+.calendarPicker_7yAVe6 .react-datepicker__current-month,
+.card_qCN-Ri a,
+.label_cR4ic2,
+.subButton_9n0AUP,
+.checkmark_IhyaN_,
+.name_yOdhm_,
+.addButtonIcon_yOdhm_,
+.wrapper_yOdhm_.muted_yOdhm_ :is(.name_yOdhm_,.addButtonIcon_yOdhm_),
+.spine_reDhww,
+.wrapper_TNyK-N.modeConnected_TNyK-N .name_TNyK-N,
+.wrapper_TNyK-N.modeConnected_TNyK-N .icon_TNyK-N,
+.privateChannelsHeaderContainer_Bce46W,
+.privateChannelRecipientsInviteButtonIcon_Bce46W {
+  color: var(--accent-text) !important;
+}
+.lookFilled_9OQtot:is(.colorWhite_9OQtot,.colorBrandInverted_9OQtot):hover,
+.executedCommand_2i8Bfm .appLauncherOnboardingCommandName_2i8Bfm:hover,
+.wrapper_yOdhm_:is(.wrapper_yOdhm_,.muted_yOdhm_):hover :is(.name_yOdhm_,.addButtonIcon_yOdhm_),
+.privateChannelRecipientsInviteButtonIcon_Bce46W:hover {
+  color: var(--accent-text-hover) !important;
+}
+.answerSelectionIcon_D4-WfD path,
+.iconContainer_YUKqn_ circle,
+.selectedIcon_uFkqU2 circle,
+.activeIcon_lZtGs8 path,
+.focused_lZtGs8 .activeIcon_lZtGs8 circle,
+.content_3Rvb29 .flowerStar_d3vyhc path {
+  fill: var(--accent-text) !important;
+}
+.path_3H5mjG {
+  stroke: var(--accent-text) !important;
+}
+
+/* Dark box behind a voice channel that has people in it (channel name, status,
+   member list, "Invite to Voice"), so names stay readable on the background
+   image. Matches a channel-list item that contains a channel link AND avatars;
+   avoids Discord's hashed class names, which change between builds. */
+li:has([data-list-item-id^="channels___"]):has([class*="avatar"]) {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  /* Uneven on purpose: Discord already reserves ~8px on the right for the
+     scrollbar and pulls the row ~4px left, so this looks centered. */
+  margin: 4px 0 4px 12px;
+  padding: 2px 14px 6px 0;
+}
+
+/* Extra tweaks */
+.scrollerBase_dc3aa9 {
+  backdrop-filter: blur(5px) !important;
+}
+
+/* Stronger custom scrollbar if needed */
+::-webkit-scrollbar-thumb {
+  background-color: rgba(200, 200, 200, 0.3) !important;
+}
+
+/* THEME SPECIFIC SHADING */
+
+/* LIGHT THEME */
+:is(.theme-light, .theme-dark .theme-light) {
+  --background-shading: rgba(252, 252, 252, 0.3);
+  --card-shading: rgba(252, 252, 252, 0.3);
+  --popout-shading: rgba(252, 252, 252, 0.7);
+  --modal-shading: rgba(252, 252, 252, 0.5);
+  --input-shading: rgba(0, 0, 0, 0.3);
+  --normal-text: #36363c;
+  --muted-text: #75757e;
+}
+
+/* ASH THEME */
+:is(.theme-dark, .theme-light .theme-dark) {
+  --background-shading: rgba(0, 0, 0, 0.4);
+  --card-shading: rgba(0, 0, 0, 0.2);
+  --popout-shading: rgba(0, 0, 0, 0.6);
+  --modal-shading: rgba(0, 0, 0, 0.4);
+  --input-shading: rgba(255, 255, 255, 0.05);
+  --normal-text: #d8d8db;
+  --muted-text: #aeaeb4;
+}
+
+/* DARK THEME */
+:is(.theme-darker, .theme-light .theme-darker) {
+  --background-shading: rgba(0, 0, 0, 0.6);
+  --card-shading: rgba(0, 0, 0, 0.3);
+  --popout-shading: rgba(0, 0, 0, 0.7);
+  --modal-shading: rgba(0, 0, 0, 0.5);
+  --input-shading: rgba(255, 255, 255, 0.05);
+  --normal-text: #fbfbfb;
+  --muted-text: #94949c;
+}
+
+/* ONYX THEME */
+:is(.theme-midnight, .theme-light .theme-midnight) {
+  --background-shading: rgba(0, 0, 0, 0.8);
+  --card-shading: rgba(0, 0, 0, 0.4);
+  --popout-shading: rgba(0, 0, 0, 0.8);
+  --modal-shading: rgba(0, 0, 0, 0.6);
+  --input-shading: rgba(255, 255, 255, 0.05);
+  --normal-text: #dcdcde;
+  --muted-text: #86868e;
+}
+
+/* "NEW" pills at the top/bottom of the server list and the "NEW UNREADS" /
+   "NEW MENTIONS" bars in the channel list. ClearVision's accent color is only
+   20% opaque, so these were hard to see over the background image.
+   Partial class matches so Discord's hashed class suffixes don't matter. */
+[class*="unreadMentionsBar"],
+[class*="unreadBar_"] {
+  background: rgba(20, 20, 24, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+}
+[class*="unreadMentionsBar"],
+[class*="unreadMentionsBar"] *,
+[class*="unreadBar_"],
+[class*="unreadBar_"] * {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
